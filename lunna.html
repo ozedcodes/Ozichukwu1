@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNNA Ministry | Living Under New Nature Always</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #6366f1;
+      --primary-dark: #3730a3;
+      --secondary: #7c3aed;
+      --accent: #8b5cf6;
+      --gold: #fbbf24;
+      --success: #10b981;
+      --light: #f8fafc;
+      --dark: #1e1b4b;
+      --darker: #0f172a;
+      --gray: #e2e8f0;
+      --gray-dark: #94a3b8;
+      --text: #334155;
+      --text-light: #64748b;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #fefefe;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ministry-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ministry-info-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ministry-info-item i {
+      color: var(--gold);
+    }
+
+    .prayer-request {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .main-header {
+      padding: 20px 0;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      bottom: 0;
+      left: 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background-color: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--dark);
+    }
+
+    .btn-gold:hover {
+      background-color: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--dark);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(30, 27, 75, 0.85), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1493768116583-4e83e5c6ac73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 140px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 25px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 35px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .verse-highlight {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin: 30px 0;
+      padding: 20px;
+      border-left: 4px solid var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* About Section */
+    .about {
+      padding: 100px 0;
+      background-color: var(--light);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 20px auto 0;
+      font-size: 1.1rem;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+    }
+
+    .ministry-name {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .ministry-name h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .acronym {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .ministry-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, var(--dark), var(--darker));
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .ministry-image::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05));
+      z-index: 1;
+    }
+
+    .image-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px;
+      color: white;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .image-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .image-content p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Pillars Section */
+    .pillars {
+      padding: 100px 0;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .pillar-card {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-top: 4px solid var(--primary);
+      text-align: center;
+      position: relative;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pillar-number {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .pillar-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      margin: 0 auto 25px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .pillar-card p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    /* Teachings Section */
+    .teachings {
+      padding: 100px 0;
+      background-color: var(--light);
+    }
+
+    .teachings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .teaching-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .teaching-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .teaching-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+    }
+
+    .teaching-content {
+      padding: 25px;
+    }
+
+    .teaching-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .teaching-category {
+      background-color: #e0e7ff;
+      color: var(--primary);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .teaching-date {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .teaching-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+
+    .teaching-content p {
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .teaching-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray);
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      background-color: var(--gray);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .author-info h4 {
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .author-info p {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* Devotionals Section */
+    .devotionals {
+      padding: 100px 0;
+    }
+
+    .devotionals-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .devotional-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .devotional-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .devotional-date {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .devotional-day {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .devotional-month {
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .devotional-year {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    .devotional-content {
+      padding: 30px;
+    }
+
+    .devotional-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .devotional-verse {
+      font-style: italic;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-left: 15px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .devotional-content p {
+      color: var(--text);
+      margin-bottom: 25px;
+    }
+
+    /* Events Section */
+    .events {
+      padding: 100px 0;
+      background-color: var(--light);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .event-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .event-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .event-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .event-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .event-date {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .event-content {
+      padding: 25px;
+    }
+
+    .event-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .event-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .event-detail i {
+      color: var(--primary);
+      width: 20px;
+    }
+
+    /* Prayer Section */
+    .prayer {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--dark), var(--darker));
+      color: white;
+    }
+
+    .prayer-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .prayer-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .prayer-text p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    .prayer-form {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .prayer-form h3 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+      color: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Leadership Section */
+    .leadership {
+      padding: 100px 0;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .leader-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .leader-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .leader-content {
+      padding: 25px;
+    }
+
+    .leader-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+
+    .leader-position {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .leader-bio {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .leader-verse {
+      font-style: italic;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--gray);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--darker);
+      color: white;
+      padding: 70px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo span {
+      color: var(--secondary);
+    }
+
+    .footer-description {
+      color: #94a3b8;
+      margin-bottom: 25px;
+    }
+
+    .footer-heading {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+      padding-left: 5px;
+    }
+
+    .service-times {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .service-time {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .service-day {
+      color: white;
+      font-weight: 500;
+    }
+
+    .service-hours {
+      color: #94a3b8;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .about-content, .prayer-content {
+        gap: 40px;
+      }
+      
+      .devotional-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 140px;
+        left: 0;
+        width: 100%;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: var(--transition);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+      }
+      
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      
+      .top-bar-content {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      
+      .ministry-info {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      
+      .about-content, .prayer-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .header-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .pillars-grid, .teachings-grid, .leadership-grid, .events-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .devotionals-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="ministry-info">
+        <div class="ministry-info-item">
+          <i class="fas fa-church"></i>
+          <span>Living Under New Nature Always</span>
+        </div>
+        <div class="ministry-info-item">
+          <i class="fas fa-clock"></i>
+          <span>Sunday Service: 8:00 AM & 10:30 AM</span>
+        </div>
+      </div>
+      
+      <a href="#prayer" class="prayer-request">
+        <i class="fas fa-hands-praying"></i> Submit Prayer Request
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="container main-header">
+      <div class="header-content">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-cross"></i>
+          </div>
+          <div class="logo-text">
+            <div class="logo-main">LUNNA</div>
+            <div class="logo-sub">Living Under New Nature Always</div>
+          </div>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#teachings">Teachings</a>
+          <a href="#devotionals">Devotionals</a>
+          <a href="#events">Events</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#prayer">Prayer</a>
+        </div>
+
+        <div class="header-actions">
+          <a href="give.html" style="text-decoration: none;" class="btn btn-outline">
+            <i class="fas fa-heart"></i> Give Online
+          </a>
+          <button class="btn btn-primary" id="connectBtn">
+            <i class="fas fa-link"></i> Connect With Us
+          </button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i> A Ministry of Transformation
+        </div>
+        <h1>Living Under New Nature Always</h1>
+        <p>Discover your true identity in Christ and experience the transformative power of God's Always in every area of your life.</p>
+        
+        <div class="verse-highlight">
+          "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!" — 2 Corinthians 5:17
+        </div>
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
+          <button class="btn btn-primary btn-lg">
+            <i class="fas fa-play-circle"></i> Watch Latest Sermon
+          </button>
+          <button class="btn btn-gold">
+            <i class="fas fa-calendar-alt"></i> Service Times
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About LUNNA Ministry</h2>
+        <p>A ministry website designed for devotionals, teachings, and spiritual identity content</p>
+      </div>
+      
+      <div class="about-content">
+        <div class="about-text">
+          <div class="ministry-name">
+            <h3>LUNNA</h3>
+            <div class="acronym">Living Under New Nature Always</div>
+          </div>
+          
+          <p>LUNNA Ministry is dedicated to helping believers understand and walk in their new nature in Christ. We believe that true transformation comes from understanding our identity in Christ and living under the Always of the Holy Spirit.</p>
+          <p>Our ministry focuses on teaching biblical principles that lead to spiritual growth, emotional healing, and practical Christian living. We provide resources, teachings, and community support for those seeking to deepen their relationship with God.</p>
+          <p>Founded on the truth of 2 Corinthians 5:17, we emphasize that in Christ, we are completely new creations with new natures, new purposes, and new destinies in God.</p>
+          
+          <div style="margin-top: 30px;">
+            <button class="btn btn-primary">
+              <i class="fas fa-book-open"></i> Our Beliefs
+            </button>
+            <button class="btn btn-outline" style="margin-left: 15px;">
+              <i class="fas fa-history"></i> Our History
+            </button>
+          </div>
+        </div>
+        
+        <div class="about-image">
+          <div class="ministry-image">
+            <div class="image-content">
+              <h3>Transformed Lives</h3>
+              <p>Through the power of God's Word and the Holy Spirit, we witness lives transformed, relationships restored, and destinies fulfilled.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars Section -->
+  <section class="pillars">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Ministry Pillars</h2>
+        <p>The foundational principles that guide everything we do at LUNNA Ministry</p>
+      </div>
+      
+      <div class="pillars-grid">
+        <!-- Pillar 1 -->
+        <div class="pillar-card">
+          <div class="pillar-number">1</div>
+          <div class="pillar-icon">
+            <i class="fas fa-book-bible"></i>
+          </div>
+          <h3>Biblical Teaching</h3>
+          <p>We are committed to teaching the uncompromised Word of God with clarity, relevance, and practical application for daily living.</p>
+        </div>
+        
+        <!-- Pillar 2 -->
+        <div class="pillar-card">
+          <div class="pillar-number">2</div>
+          <div class="pillar-icon">
+            <i class="fas fa-hands-praying"></i>
+          </div>
+          <h3>Spiritual Transformation</h3>
+          <p>Our focus is on facilitating genuine spiritual transformation through the renewing of the mind and heart by the Holy Spirit.</p>
+        </div>
+        
+        <!-- Pillar 3 -->
+        <div class="pillar-card">
+          <div class="pillar-number">3</div>
+          <div class="pillar-icon">
+            <i class="fas fa-people-group"></i>
+          </div>
+          <h3>Authentic Community</h3>
+          <p>We build authentic Christian community where people can grow together, support one another, and experience genuine fellowship.</p>
+        </div>
+        
+        <!-- Pillar 4 -->
+        <div class="pillar-card">
+          <div class="pillar-number">4</div>
+          <div class="pillar-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3>Practical Ministry</h3>
+          <p>We equip believers to minister effectively in their spheres of influence through gifts, talents, and the power of the Holy Spirit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teachings Section -->
+  <section class="teachings" id="teachings">
+    <div class="container">
+      <div class="section-title">
+        <h2>Latest Teachings</h2>
+        <p>Explore our library of biblical teachings and spiritual resources</p>
+      </div>
+      
+      <div class="teachings-grid">
+        <!-- Teaching 1 -->
+        <div class="teaching-card">
+          <div class="teaching-image">
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="teaching-content">
+            <div class="teaching-meta">
+              <span class="teaching-category">Sermon</span>
+              <span class="teaching-date">June 15, 2023</span>
+            </div>
+            <h3>Understanding Your New Nature in Christ</h3>
+            <p>Discover the transformative truth of your new nature in Christ and how it empowers you to live victoriously.</p>
